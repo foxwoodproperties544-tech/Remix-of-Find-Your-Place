@@ -145,6 +145,7 @@ export const categoryCards = [
   { title: "Apartments", img: p2, type: "Apartments" },
   { title: "Houses", img: p1, type: "Houses" },
   { title: "Airbnbs", img: p6, type: "Airbnbs" },
+  { title: "Hotels", img: p5, type: "Hotels" },
   { title: "Commercial", img: p5, type: "Commercial" },
 ];
 
