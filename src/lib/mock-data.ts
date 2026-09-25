@@ -9,7 +9,7 @@ export type Category = "For Sale" | "For Rent" | "For Lease";
 export type PropertyType =
   | "Land / Plots" | "Houses" | "Apartments" | "Airbnbs"
   | "Commercial" | "Office Spaces" | "Shops" | "Warehouses"
-  | "Farms" | "Holiday Homes";
+  | "Farms" | "Holiday Homes" | "Hotels";
 
 export interface Property {
   id: string;
@@ -145,6 +145,7 @@ export const categoryCards = [
   { title: "Apartments", img: p2, type: "Apartments" },
   { title: "Houses", img: p1, type: "Houses" },
   { title: "Airbnbs", img: p6, type: "Airbnbs" },
+  { title: "Hotels", img: p5, type: "Hotels" },
   { title: "Commercial", img: p5, type: "Commercial" },
 ];
 

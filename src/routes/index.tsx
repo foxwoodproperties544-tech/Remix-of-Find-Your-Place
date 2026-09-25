@@ -166,7 +166,7 @@ function Index() {
                 <Home className="h-4 w-4 text-primary shrink-0" />
                 <select value={q.type} onChange={e=>setQ({...q, type: e.target.value})} className="w-full bg-transparent text-sm outline-none text-foreground">
                   <option value="">Property Type</option>
-                  {["Houses","Apartments","Land / Plots","Airbnbs","Commercial","Office Spaces","Shops","Warehouses","Farms","Holiday Homes"].map(t => <option key={t}>{t}</option>)}
+                  {["Houses","Apartments","Land / Plots","Airbnbs","Commercial","Office Spaces","Shops","Warehouses","Farms","Holiday Homes","Hotels"].map(t => <option key={t}>{t}</option>)}
                 </select>
               </div>
               <div className="flex items-center gap-2 rounded-full border border-border px-4 py-2.5 hover:border-primary/40 transition-colors">

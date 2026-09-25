@@ -24,6 +24,7 @@ export const SEO_TYPES: { label: PropertyType; slug: string }[] = [
   { label: "Farms", slug: "farms" },
   { label: "Airbnbs", slug: "airbnbs" },
   { label: "Holiday Homes", slug: "holiday-homes" },
+  { label: "Hotels", slug: "hotels" },
 ];
 
 /** Locations that get their own programmatic pages (towns + counties). */
