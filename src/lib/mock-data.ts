@@ -9,7 +9,7 @@ export type Category = "For Sale" | "For Rent" | "For Lease";
 export type PropertyType =
   | "Land / Plots" | "Houses" | "Apartments" | "Airbnbs"
   | "Commercial" | "Office Spaces" | "Shops" | "Warehouses"
-  | "Farms" | "Holiday Homes";
+  | "Farms" | "Holiday Homes" | "Hotels";
 
 export interface Property {
   id: string;
