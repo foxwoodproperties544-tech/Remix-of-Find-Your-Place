@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep health-check records server-only, and scope private blog/property image reads to the owner or an administrator because these buckets are private.
