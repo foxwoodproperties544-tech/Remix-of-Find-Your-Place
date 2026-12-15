@@ -5,10 +5,10 @@ const EXPECTED = [
   "Rent",
   "Lease",
   "Airbnbs",
+  "Hotels",
   "Property Requests",
   "Agents",
   "More",
-  "Blog",
   "Contact Us",
 ];
 
@@ -49,6 +49,8 @@ for (const theme of ["light", "dark"] as const) {
     const items = page.locator('[data-testid="primary-nav"] [data-nav-item]');
     await expect(items).toHaveCount(EXPECTED.length);
     expect(await items.evaluateAll((els) => els.map((e) => e.getAttribute("data-nav-item")))).toEqual(EXPECTED);
+    await expect(page.locator('[data-testid="primary-nav"] [data-nav-item="Blog"]')).toHaveCount(0);
+    await expect(page.locator("footer").getByRole("link", { name: "Blog & News", exact: true })).toBeAttached();
   });
 
   test(`mobile header menu uses the same order (${theme})`, async ({ page }) => {
@@ -61,6 +63,8 @@ for (const theme of ["light", "dark"] as const) {
     const items = page.locator('[data-testid="mobile-nav"] [data-mobile-nav-item]');
     await openUntilVisible(page, toggle, items.first());
     expect(await items.evaluateAll((els) => els.map((e) => e.getAttribute("data-mobile-nav-item")))).toEqual(EXPECTED);
+    await expect(page.locator('[data-testid="mobile-nav"] [data-mobile-nav-item="Blog"]')).toHaveCount(0);
+    await expect(page.locator("footer").getByRole("link", { name: "Blog & News", exact: true })).toBeAttached();
   });
 }
 
@@ -111,10 +115,3 @@ test("submenus open, trap focus and close with the keyboard", async ({ page }) =
   }
 });
 
-test("current page is highlighted in the main menu", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/blog");
-  const blog = page.locator('[data-testid="primary-nav"] [data-nav-item="Blog"]');
-  await expect(blog).toHaveAttribute("aria-current", "page");
-  await expect(blog).toHaveClass(/text-primary/);
-});

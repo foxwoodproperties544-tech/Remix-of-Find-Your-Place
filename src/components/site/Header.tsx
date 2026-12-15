@@ -374,7 +374,6 @@ export function Header() {
               </div>
             )}
           </div>
-          <Link to="/blog" data-nav-item="Blog" activeProps={{ className: "bg-primary text-primary-foreground font-semibold ring-1 ring-primary/40", "aria-current": "page" }} className="rounded-full px-3 py-2 text-sm font-medium text-foreground/75 hover:bg-secondary hover:text-secondary-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40">{navLabel("Blog")}</Link>
           <Link to="/contact" data-nav-item="Contact Us" activeProps={{ className: "bg-primary text-primary-foreground font-semibold ring-1 ring-primary/40", "aria-current": "page" }} className="rounded-full px-3 py-2 text-sm font-medium text-foreground/75 hover:bg-secondary hover:text-secondary-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40">{navLabel("Contact Us")}</Link>
 
         </nav>
@@ -432,8 +431,7 @@ export function Header() {
       {open && (
         <div className="lg:hidden border-t border-border bg-background">
           <nav className="container-page flex flex-col py-3" aria-label="Mobile primary" data-testid="mobile-nav">
-            {/* Order must mirror the desktop primary nav:
-                Buy, Rent, Lease, Airbnbs, Property Requests, Agents, More, Blog, Contact Us */}
+            {/* Order must mirror the desktop primary nav; Blog is linked from the footer. */}
             {nav.map((n, i) => (
               <Link key={i} to={n.to as any} search={(n as any).search} onClick={() => setOpen(false)}
                 data-mobile-nav-item={n.label}
@@ -523,7 +521,6 @@ export function Header() {
                 ))}
               </div>
             )}
-            <Link to="/blog" onClick={() => setOpen(false)} data-mobile-nav-item="Blog" activeProps={{ className: "bg-primary text-primary-foreground font-semibold", "aria-current": "page" }} className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-secondary hover:text-secondary-foreground">{navLabel("Blog")}</Link>
             <Link to="/contact" onClick={() => setOpen(false)} data-mobile-nav-item="Contact Us" activeProps={{ className: "bg-primary text-primary-foreground font-semibold", "aria-current": "page" }} className="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-secondary hover:text-secondary-foreground">{navLabel("Contact Us")}</Link>
 
             {user ? (
