@@ -1,5 +1,4 @@
-import logoAsset from "@/assets/foxwood-logo-main.png.asset.json";
-const logo = logoAsset.url;
+import logo from "@/assets/foxwood-logo-main.png";
 
 const ALT = "Foxwood Properties — Your gateway to prime deals";
 
